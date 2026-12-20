@@ -1,11 +1,8 @@
-FROM node:24-alpine
-
-RUN apk add --no-cache aws-cli
+FROM gcr.io/distroless/base-debian12
 
 WORKDIR /
-COPY dist dist
-COPY node_modules node_modules
-COPY entrypoint.sh entrypoint.sh
-RUN chmod +x ./entrypoint.sh
 
-ENTRYPOINT ["/entrypoint.sh"]
+COPY main main
+COPY conf/app.conf conf/app.conf
+
+ENTRYPOINT ["/main"]
