@@ -116,14 +116,14 @@
                 "operationId": "SupervisorController.GetByDependencia",
                 "parameters": [
                     {
-                        "in": "path",
+                        "in": "query",
                         "name": "dependenciaId",
                         "description": "ID de la dependencia",
                         "required": true,
                         "type": "string"
                     },
                     {
-                        "in": "path",
+                        "in": "query",
                         "name": "fecha",
                         "description": "Fecha de consulta (YYYY-MM-DD)",
                         "required": true,

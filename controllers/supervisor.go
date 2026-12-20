@@ -21,8 +21,8 @@ func (c *SupervisorController) URLMapping() {
 // GetByDependencia ...
 // @Title GetByDependencia
 // @Description Obtener supervisores por dependencia
-// @Param	dependenciaId		path 	string	true		"ID de la dependencia"
-// @Param	fecha		path 	string	true		"Fecha de consulta (YYYY-MM-DD)"
+// @Param	dependenciaId		query 	string	true		"ID de la dependencia"
+// @Param	fecha		query 	string	true		"Fecha de consulta (YYYY-MM-DD)"
 // @Success 200 {object} models.Supervisor "Supervisores encontrados exitosamente"
 // @Failure 404 No se encontraron supervisores
 // @Failure 500 Error interno del servidor

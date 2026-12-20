@@ -15,7 +15,7 @@ func GetTerceros(ctx context.Context, documento string) ([]models.TercerosRespon
 	}
 
 	//Esa query se ve mal pero asi es como funciona el endpoint de terceros, no se puede cambiar
-	url := fmt.Sprintf("%stercero/identificacion?query=%s", endpoint, documento)
+	url := fmt.Sprintf("%s/v1/tercero/identificacion?query=%s", endpoint, documento)
 
 	var data []models.TercerosResponse
 	if status, err := request.GetWithContext(ctx, url, &data); err != nil {

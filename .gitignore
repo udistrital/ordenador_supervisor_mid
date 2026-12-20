@@ -1,5 +1,5 @@
-gestion_contractual_crud
-gestion_contractual_crud_beego
+ordenador_supervisor_mid
+ordenador_supervisor_mid_beego
 *.exe
 *.env
 .env
