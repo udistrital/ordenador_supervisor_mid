@@ -1,0 +1,220 @@
+swagger: "2.0"
+info:
+  title: Ordenadores y Supervisores MID API
+  description: |
+    API Beego para la consulta de ordenadores y supervisores para ARGOv2
+  version: 0.0.1
+  contact:
+    email: computo@udistrital.edu.co
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+basePath: /v1
+paths:
+  /ordenadores/{id}:
+    get:
+      tags:
+      - ordenadores
+      description: |-
+        Obtener ordenador Argo por ID
+        <br>
+      operationId: OrdenadorController.GetOne
+      parameters:
+      - in: path
+        name: id
+        description: ID ordenador Argo
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '"Ordenador encontrado exitosamente"'
+          schema:
+            $ref: '#/definitions/models.Ordenador'
+        "400":
+          description: Id inválido
+        "404":
+          description: Ordenador no encontrado
+        "500":
+          description: Error interno del servidor
+  /rol-ordenador/:
+    get:
+      tags:
+      - rol-ordenador
+      description: |-
+        Consulta roles de ordenadores
+        <br>
+      operationId: RolOrdenadorController.GetAll
+      responses:
+        "200":
+          description: ""
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/models.OrdenadorRol'
+        "403":
+          description: ""
+  /rol-ordenador/actual:
+    get:
+      tags:
+      - rol-ordenador
+      description: |-
+        Consulta el ordenador actual por cargo
+        <br>
+      operationId: RolOrdenadorController.GetActual
+      parameters:
+      - in: path
+        name: rol
+        description: Id del rol del ordenador
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '"Roles de ordenadores recuperados exitosamente"'
+          schema:
+            $ref: '#/definitions/models.Ordenador'
+        "400":
+          description: Solicitud incorrecta
+        "404":
+          description: Ordenador no encontrado
+        "500":
+          description: Error interno del servidor
+  /supervisores/dependencia:
+    get:
+      tags:
+      - supervisores
+      description: |-
+        Obtener supervisores por dependencia
+        <br>
+      operationId: SupervisorController.GetByDependencia
+      parameters:
+      - in: path
+        name: dependenciaId
+        description: ID de la dependencia
+        required: true
+        type: string
+      - in: path
+        name: fecha
+        description: Fecha de consulta (YYYY-MM-DD)
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '"Supervisores encontrados exitosamente"'
+          schema:
+            $ref: '#/definitions/models.Supervisor'
+        "404":
+          description: No se encontraron supervisores
+        "500":
+          description: Error interno del servidor
+  /supervisores/documento/{doc}:
+    get:
+      tags:
+      - supervisores
+      description: |-
+        Obtener supervisores por número de documento
+        <br>
+      operationId: SupervisorController.GetByDocumento
+      parameters:
+      - in: path
+        name: doc
+        description: Número de documento del supervisor
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '"Franjas del supervisor encontrados exitosamente"'
+          schema:
+            $ref: '#/definitions/models.Supervisor'
+        "400":
+          description: Formato de documento inválido
+        "404":
+          description: No se encontraron Franjas para el documento especificado
+        "500":
+          description: Error interno del servidor
+definitions:
+  models.Dependencia:
+    title: Dependencia
+    type: object
+    properties:
+      cargo:
+        type: string
+      cargo_id:
+        type: string
+      dependencia_supervisor:
+        type: string
+      digito_verificacion:
+        type: string
+      documento:
+        type: string
+      estado:
+        type: string
+      fecha_fin:
+        type: string
+      fecha_inicio:
+        type: string
+      nombre:
+        type: string
+      sede_supervisor:
+        type: string
+      tercero_id:
+        type: integer
+        format: int64
+  models.Ordenador:
+    title: Ordenador
+    type: object
+    properties:
+      documento:
+        type: string
+      estado:
+        type: string
+      fecha_fin:
+        type: string
+      fecha_inicio:
+        type: string
+      id:
+        type: string
+      id_ciudad:
+        type: string
+      id_ordenador:
+        type: string
+      info_resolucion:
+        type: string
+      nombre_ciudad:
+        type: string
+      nombre_ordenador:
+        type: string
+      rol_id:
+        type: string
+      rol_nombre:
+        type: string
+      tercero_id:
+        type: integer
+        format: int64
+      tipo_documento_id:
+        type: string
+  models.OrdenadorRol:
+    title: OrdenadorRol
+    type: object
+    properties:
+      id:
+        type: string
+      rol:
+        type: string
+  models.Supervisor:
+    title: Supervisor
+    type: object
+    properties:
+      dependencia:
+        type: array
+        items:
+          $ref: '#/definitions/models.Dependencia'
+tags:
+- name: ordenadores
+  description: |
+    OrdenadorController operations for Ordenador
+- name: supervisores
+  description: |
+    SupervisorController operations for Supervisor
+- name: rol-ordenador
+  description: |
+    RolOrdenadorController operations for RolOrdenador
