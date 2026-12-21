@@ -1,191 +1,314 @@
 {
-  "openapi": "3.0.0",
-  "paths": {
-    "/": {
-      "get": {
-        "operationId": "AppController_healthCheck",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
+    "swagger": "2.0",
+    "info": {
+        "title": "Ordenadores y Supervisores MID API",
+        "description": "API Beego para la consulta de ordenadores y supervisores para ARGOv2\n",
+        "version": "0.0.1",
+        "contact": {
+            "email": "computo@udistrital.edu.co"
         },
-        "tags": [
-          "App"
-        ]
-      }
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        }
     },
-    "/ordenadores/{id}": {
-      "get": {
-        "operationId": "OrdenadorController_getOrdenador",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID ordenador Argo",
-            "schema": {
-              "type": "number"
+    "basePath": "/v1",
+    "paths": {
+        "/ordenadores/{id}": {
+            "get": {
+                "tags": [
+                    "ordenadores"
+                ],
+                "description": "Obtener ordenador Argo por ID\n\u003cbr\u003e",
+                "operationId": "OrdenadorController.GetOne",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "description": "ID ordenador Argo",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\"Ordenador encontrado exitosamente\"",
+                        "schema": {
+                            "$ref": "#/definitions/models.Ordenador"
+                        }
+                    },
+                    "400": {
+                        "description": "Id inválido"
+                    },
+                    "404": {
+                        "description": "Ordenador no encontrado"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Ordenador encontrado exitosamente"
-          },
-          "404": {
-            "description": "Ordenador no encontrado"
-          },
-          "500": {
-            "description": "Error interno del servidor"
-          }
         },
-        "summary": "Obtener ordenador Argo por ID",
-        "tags": [
-          "Ordenadores"
-        ]
-      }
+        "/rol-ordenador/": {
+            "get": {
+                "tags": [
+                    "rol-ordenador"
+                ],
+                "description": "Consulta roles de ordenadores\n\u003cbr\u003e",
+                "operationId": "RolOrdenadorController.GetAll",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.OrdenadorRol"
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/rol-ordenador/actual": {
+            "get": {
+                "tags": [
+                    "rol-ordenador"
+                ],
+                "description": "Consulta el ordenador actual por cargo\n\u003cbr\u003e",
+                "operationId": "RolOrdenadorController.GetActual",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "rol",
+                        "description": "Id del rol del ordenador",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\"Roles de ordenadores recuperados exitosamente\"",
+                        "schema": {
+                            "$ref": "#/definitions/models.Ordenador"
+                        }
+                    },
+                    "400": {
+                        "description": "Solicitud incorrecta"
+                    },
+                    "404": {
+                        "description": "Ordenador no encontrado"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            }
+        },
+        "/supervisores/dependencia": {
+            "get": {
+                "tags": [
+                    "supervisores"
+                ],
+                "description": "Obtener supervisores por dependencia\n\u003cbr\u003e",
+                "operationId": "SupervisorController.GetByDependencia",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "dependenciaId",
+                        "description": "ID de la dependencia",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "fecha",
+                        "description": "Fecha de consulta (YYYY-MM-DD)",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\"Supervisores encontrados exitosamente\"",
+                        "schema": {
+                            "$ref": "#/definitions/models.Supervisor"
+                        }
+                    },
+                    "404": {
+                        "description": "No se encontraron supervisores"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            }
+        },
+        "/supervisores/documento/{doc}": {
+            "get": {
+                "tags": [
+                    "supervisores"
+                ],
+                "description": "Obtener supervisores por número de documento\n\u003cbr\u003e",
+                "operationId": "SupervisorController.GetByDocumento",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "doc",
+                        "description": "Número de documento del supervisor",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\"Franjas del supervisor encontrados exitosamente\"",
+                        "schema": {
+                            "$ref": "#/definitions/models.Supervisor"
+                        }
+                    },
+                    "400": {
+                        "description": "Formato de documento inválido"
+                    },
+                    "404": {
+                        "description": "No se encontraron Franjas para el documento especificado"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            }
+        }
     },
-    "/supervisores/dependencia": {
-      "get": {
-        "operationId": "SupervisorController_getSupervisorDependencia",
-        "parameters": [
-          {
-            "name": "dependenciaId",
-            "required": true,
-            "in": "query",
-            "description": "ID de la dependencia",
-            "schema": {
-              "example": "123",
-              "type": "string"
+    "definitions": {
+        "models.Dependencia": {
+            "title": "Dependencia",
+            "type": "object",
+            "properties": {
+                "cargo": {
+                    "type": "string"
+                },
+                "cargo_id": {
+                    "type": "string"
+                },
+                "dependencia_supervisor": {
+                    "type": "string"
+                },
+                "digito_verificacion": {
+                    "type": "string"
+                },
+                "documento": {
+                    "type": "string"
+                },
+                "estado": {
+                    "type": "string"
+                },
+                "fecha_fin": {
+                    "type": "string"
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                },
+                "sede_supervisor": {
+                    "type": "string"
+                },
+                "tercero_id": {
+                    "type": "integer",
+                    "format": "int64"
+                }
             }
-          },
-          {
-            "name": "fecha",
-            "required": true,
-            "in": "query",
-            "description": "Fecha de consulta (YYYY-MM-DD)",
-            "schema": {
-              "example": "2024-12-29",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Supervisores encontrados exitosamente"
-          },
-          "404": {
-            "description": "No se encontraron supervisores"
-          },
-          "500": {
-            "description": "Error interno del servidor"
-          }
         },
-        "summary": "Obtener supervisores por dependencia",
-        "tags": [
-          "Supervisores"
-        ]
-      }
+        "models.Ordenador": {
+            "title": "Ordenador",
+            "type": "object",
+            "properties": {
+                "documento": {
+                    "type": "string"
+                },
+                "estado": {
+                    "type": "string"
+                },
+                "fecha_fin": {
+                    "type": "string"
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "id_ciudad": {
+                    "type": "string"
+                },
+                "id_ordenador": {
+                    "type": "string"
+                },
+                "info_resolucion": {
+                    "type": "string"
+                },
+                "nombre_ciudad": {
+                    "type": "string"
+                },
+                "nombre_ordenador": {
+                    "type": "string"
+                },
+                "rol_id": {
+                    "type": "string"
+                },
+                "rol_nombre": {
+                    "type": "string"
+                },
+                "tercero_id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "tipo_documento_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.OrdenadorRol": {
+            "title": "OrdenadorRol",
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "rol": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Supervisor": {
+            "title": "Supervisor",
+            "type": "object",
+            "properties": {
+                "dependencia": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Dependencia"
+                    }
+                }
+            }
+        }
     },
-    "/supervisores/documento": {
-      "get": {
-        "operationId": "SupervisorController_getSupervisorPorDocumento",
-        "parameters": [
-          {
-            "name": "documento",
-            "required": true,
-            "in": "query",
-            "description": "Número de documento del supervisor",
-            "schema": {
-              "example": "123456789",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Franjas del supervisor encontrados exitosamente"
-          },
-          "400": {
-            "description": "Formato de documento inválido"
-          },
-          "404": {
-            "description": "No se encontraron Franjas para el documento especificado"
-          },
-          "500": {
-            "description": "Error interno del servidor"
-          }
+    "tags": [
+        {
+            "name": "ordenadores",
+            "description": "OrdenadorController operations for Ordenador\n"
         },
-        "summary": "Obtener supervisores por número de documento",
-        "tags": [
-          "Supervisores"
-        ]
-      }
-    },
-    "/rol-ordenador": {
-      "get": {
-        "operationId": "RolOrdenadorController_getOrdenadores",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
+        {
+            "name": "supervisores",
+            "description": "SupervisorController operations for Supervisor\n"
         },
-        "summary": "Consulta roles de ordenadores",
-        "tags": [
-          "RolOrdenador"
-        ]
-      }
-    },
-    "/rol-ordenador/actual": {
-      "get": {
-        "operationId": "RolOrdenadorController_getOrdenadorActual",
-        "parameters": [
-          {
-            "name": "rol",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Ordenador encontrado exitosamente"
-          },
-          "400": {
-            "description": "Solicitud incorrecta"
-          },
-          "404": {
-            "description": "Ordenadores no encontrados"
-          },
-          "500": {
-            "description": "Error interno del servidor"
-          }
-        },
-        "summary": "Consulta el ordenador actual por cargo",
-        "tags": [
-          "RolOrdenador"
-        ]
-      }
-    }
-  },
-  "info": {
-    "title": "Ordenadores Supervisores API MID",
-    "description": "API",
-    "version": "1.0.0",
-    "contact": {}
-  },
-  "tags": [
-    {
-      "name": "API",
-      "description": ""
-    }
-  ],
-  "servers": [],
-  "components": {
-    "schemas": {}
-  }
+        {
+            "name": "rol-ordenador",
+            "description": "RolOrdenadorController operations for RolOrdenador\n"
+        }
+    ]
 }
