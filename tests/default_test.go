@@ -41,7 +41,7 @@ func respondJSON(w http.ResponseWriter, status int, body string) {
 func newTercerosServer(t *testing.T, expectedDocument string) *httptest.Server {
 	t.Helper()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/tercero/identificacion" {
+		if r.URL.Path != "/v1/tercero/identificacion" {
 			t.Errorf("ruta inesperada de terceros: %s", r.URL.Path)
 		}
 		if got := r.URL.Query().Get("query"); got != expectedDocument {
@@ -50,7 +50,7 @@ func newTercerosServer(t *testing.T, expectedDocument string) *httptest.Server {
 		respondJSON(w, http.StatusOK, `[{"Tercero":{"Id":987}}]`)
 	}))
 	t.Cleanup(server.Close)
-	setEndpoint(t, "terceros", server.URL+"/")
+	setEndpoint(t, "terceros", server.URL)
 	return server
 }
 
