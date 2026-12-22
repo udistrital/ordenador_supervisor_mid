@@ -1,6 +1,6 @@
 ordenador_supervisor_mid
 ordenador_supervisor_mid_beego
-*.exe
+*.exe*
 *.env
 .env
 lastupdate.tmp
